@@ -1,0 +1,29 @@
+---
+layout: book
+---
+{% assign current = site.data.chapters | where: 'url', page.url | first %}
+<main id="main" class="reader">
+  <aside class="reader-sidebar">
+    <h2>全书目录</h2>
+    {% assign sections = site.data.chapters | group_by: 'section' %}
+    {% for section in sections %}
+      <p>{{ section.name | escape }}</p>
+      <nav aria-label="{{ section.name | escape }}">
+        {% for chapter in section.items %}
+          <a href="{{ chapter.url | relative_url }}"{% if chapter.url == page.url %} aria-current="page"{% endif %}>{{ chapter.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    {% endfor %}
+  </aside>
+  <div class="reader-content">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="{{ '/' | relative_url }}#contents">全书目录</a><span aria-hidden="true">/</span><span>{{ current.section | default: '案例' | escape }}</span></nav>
+    <article class="chapter" id="chapter-content">
+      {{ content }}
+    </article>
+    <a class="back-link" href="{{ '/' | relative_url }}#contents">返回全书目录 <span aria-hidden="true">↗</span></a>
+  </div>
+  <aside class="reader-outline" aria-label="本章目录" hidden>
+    <h2>本章目录</h2>
+    <nav id="chapter-outline" aria-label="章节小节"></nav>
+  </aside>
+</main>

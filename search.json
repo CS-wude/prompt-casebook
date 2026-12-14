@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{%- for chapter in site.data.chapters -%}
+  {%- assign entry = site.pages | where: 'path', chapter.source | first -%}
+  {
+    "title": {{ chapter.title | jsonify }},
+    "url": {{ chapter.url | relative_url | jsonify }},
+    "summary": {{ chapter.summary | jsonify }},
+    "text": {{ entry.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

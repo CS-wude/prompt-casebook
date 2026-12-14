@@ -1,0 +1,6 @@
+- title: NemesIIS 漏洞发现与 AI 协作复盘
+  section: 安全与代码审查
+  category: 公开资料复盘
+  source: chapters/security/nemesiis-ai-assisted-review.md
+  url: /chapters/security/nemesiis-ai-assisted-review.html
+  summary: 从漏洞发现过程看研究员如何引导 AI 分析代码，并把经验整理为一条防御性审查提示词。
